@@ -69,7 +69,6 @@ func (r *RollStat) Get(ctx context.Context, target any) (int64, error) {
 	for i := 0; i < r.n; i++ {
 		keys[i+1] = key(r.prefix, target, r.cycle.Key(-i))
 	}
-	fmt.Println(keys)
 	cmd, err := r.cli.Eval(ctx, r.getSha, keys).Result()
 	if err != nil {
 		return 0, err
